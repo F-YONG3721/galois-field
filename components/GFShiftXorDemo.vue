@@ -184,13 +184,13 @@ onUnmounted(() => stopPlay())
       </div>
 
       <div class="flex items-center gap-1">
-        <span class="opacity-75">A:</span>
+        <span class="opacity-75">被乘數 f:</span>
         <input
           v-model="inputA"
           class="w-20 px-1.5 py-0.5 rounded bg-black/40 border border-white/20 font-mono text-[11px] text-white focus:border-sky-400 outline-none"
           @input="resetAnim"
         />
-        <span class="opacity-75">× B:</span>
+        <span class="opacity-75">× 乘數 g:</span>
         <input
           v-model="inputB"
           class="w-20 px-1.5 py-0.5 rounded bg-black/40 border border-white/20 font-mono text-[11px] text-white focus:border-sky-400 outline-none"
@@ -239,8 +239,8 @@ onUnmounted(() => stopPlay())
 
     <!-- Binary Conversion Strip -->
     <div v-if="isValid" class="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-2.5 py-0.5 font-mono text-[11px]">
-      <span><b class="text-sky-400">A</b> = {{ toBin8(valA!) }} <span class="opacity-60">({{ valA }} / {{ toHex2(valA!) }})</span></span>
-      <span><b class="text-emerald-400">B</b> = {{ toBin8(valB!) }} <span class="opacity-60">({{ valB }} / {{ toHex2(valB!) }})</span></span>
+      <span><b class="text-sky-400">被乘數 f</b> = {{ toBin8(valA!) }} <span class="opacity-60">({{ valA }} / {{ toHex2(valA!) }})</span></span>
+      <span><b class="text-emerald-400">乘數 g</b> = {{ toBin8(valB!) }} <span class="opacity-60">({{ valB }} / {{ toHex2(valB!) }})</span></span>
       <span>9-bit 模數 m(x) = <b class="text-amber-300">1</b> {{ toBin8(lowPoly) }} <span class="opacity-60">({{ toPolyHex(polyHex) }})</span></span>
     </div>
     <div v-else class="bg-red-500/15 border border-red-400/40 rounded-lg px-3 py-1 text-red-300 font-bold">
@@ -249,7 +249,7 @@ onUnmounted(() => stopPlay())
 
     <!-- Main Grid (override Slidev default table cell padding with !py-1) -->
     <div v-if="isValid" class="grid grid-cols-12 gap-2">
-      <!-- Left: 9-bit Shift + XOR Step Table -->
+      <!-- Left: 9-bit Shift + XOR Step Table (purely f, independent of g until step 9) -->
       <div class="col-span-7 bg-white/5 border border-white/10 rounded-lg px-2 py-1.5 [&_th]:!py-1 [&_td]:!py-1 [&_th]:!px-1.5 [&_td]:!px-1.5">
         <table class="w-full font-mono text-[11px] border-collapse !my-0">
           <thead>
@@ -257,7 +257,7 @@ onUnmounted(() => stopPlay())
               <th class="text-left">項次</th>
               <th class="text-center">左移後 (第9bit｜低8bit)</th>
               <th class="text-center">降次後 8-bit</th>
-              <th class="text-center">B 位元</th>
+              <th class="text-center">步驟 9 依 g 選取</th>
             </tr>
           </thead>
           <tbody>
@@ -267,12 +267,13 @@ onUnmounted(() => stopPlay())
               class="border-b border-white/5 cursor-pointer transition-all duration-150 hover:bg-white/10"
               :class="[
                 s.k < currentStep ? 'opacity-100' : 'opacity-20',
-                activeDetailStep?.k === s.k && currentStep > 0 ? 'bg-sky-500/20' : '',
+                activeDetailStep?.k === s.k && currentStep > 0 && currentStep < 9 ? 'bg-sky-500/20' : '',
+                currentStep >= 9 && s.selected ? 'bg-emerald-500/10' : '',
               ]"
               @click="s.k < currentStep && (inspectedK = s.k)"
             >
-              <td class="font-bold" :class="s.selected && s.k < currentStep ? 'text-emerald-300' : ''">
-                x<sup>{{ s.k }}</sup>·A
+              <td class="font-bold" :class="currentStep >= 9 && s.selected ? 'text-emerald-300' : ''">
+                x<sup>{{ s.k }}</sup>·f
               </td>
               <td class="text-center">
                 <template v-if="s.k === 0">
@@ -290,13 +291,18 @@ onUnmounted(() => stopPlay())
                 {{ toBin8(s.value) }}
               </td>
               <td class="text-center">
-                <span v-if="s.selected" class="px-1 rounded bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-bold">1 ✓</span>
-                <span v-else class="opacity-35">0</span>
+                <template v-if="currentStep < 9">
+                  <span class="opacity-25">—</span>
+                </template>
+                <template v-else>
+                  <span v-if="s.selected" class="px-1 rounded bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-bold">g<sub>{{ s.k }}</sub>=1 ✓</span>
+                  <span v-else class="opacity-35">0</span>
+                </template>
               </td>
             </tr>
           </tbody>
         </table>
-        <div class="text-[10px] opacity-55 mt-0.5 text-right">💡 點擊任一已展開列可檢視該步第 9 bit 計算過程</div>
+        <div class="text-[10px] opacity-55 mt-0.5 text-right">💡 步驟 1~8 先單獨對 f 執行 Shift + XOR；步驟 9 再依 g 取出對應項做 XOR</div>
       </div>
 
       <!-- Right: 9th-Bit Calculation Detail + Final XOR -->
@@ -304,15 +310,15 @@ onUnmounted(() => stopPlay())
         <!-- Box 1: 9-bit Overflow Calculation -->
         <div class="bg-white/5 border border-amber-400/40 rounded-lg p-2">
           <div class="font-bold text-amber-300 mb-1 flex justify-between">
-            <span>第 9 Bit（x⁸）溢位計算過程</span>
-            <span v-if="activeDetailStep" class="font-mono text-sky-300">x<sup>{{ activeDetailStep.k }}</sup>·A</span>
+            <span>步驟 1~8：Shift + XOR 溢位計算</span>
+            <span v-if="activeDetailStep" class="font-mono text-sky-300">x<sup>{{ activeDetailStep.k }}</sup>·f</span>
           </div>
 
           <div v-if="!activeDetailStep" class="opacity-65 py-1.5 leading-relaxed">
-            按「▶ 播放」或「下一步」，觀察左移產生的<b>第 9 個 bit</b>如何觸發 XOR 降次！
+            按「▶ 播放」或「下一步」，先執行 <code>f</code> 的 8 輪 <b>Shift + XOR</b>（與 <code>g</code> 無關）！
           </div>
           <div v-else-if="activeDetailStep.k === 0" class="font-mono text-[11px] py-1 opacity-85">
-            x⁰·A = <code>{{ toBin8(activeDetailStep.value) }}</code>（初始項不需左移）
+            x⁰·f = <code>{{ toBin8(activeDetailStep.value) }}</code>（初始項不需左移）
           </div>
           <div v-else-if="activeDetailStep.bit9 === 0" class="font-mono text-[11px] space-y-0.5 py-0.5">
             <div>前項左移 1 位：<span class="px-1 rounded bg-white/10 text-white/60">0</span> {{ toBin8(activeDetailStep.low8AfterShift) }}</div>
@@ -331,14 +337,14 @@ onUnmounted(() => stopPlay())
         <!-- Box 2: Final XOR Sum -->
         <div class="bg-white/5 border border-emerald-400/40 rounded-lg p-2 flex-1 flex flex-col justify-between">
           <div>
-            <div class="font-bold text-emerald-400 mb-1">最後加總（B 位元為 1 的項 XOR）</div>
+            <div class="font-bold text-emerald-400 mb-1">步驟 9：拿出乘數 g 需要的項做 XOR</div>
             <div v-if="currentStep < 9" class="opacity-65 leading-relaxed">
-              完成 8 輪左移後，第 9 步會把綠色「1 ✓」選取項全部 XOR 相加得出乘積。
+              等待步驟 1~8 將 <code>x⁰·f ~ x⁷·f</code> 全部算完後，最後第 9 步才會根據 <code>g = {{ toBin8(valB!) }}</code> 為 1 的位元取出對應結果做 XOR。
             </div>
             <div v-else class="font-mono text-[11px] max-h-24 overflow-y-auto space-y-0.5 pr-1">
-              <div v-if="selectedSteps.length === 0" class="opacity-70">B = 0 → 00000000</div>
+              <div v-if="selectedSteps.length === 0" class="opacity-70">g = 0 → 00000000</div>
               <div v-for="(s, idx) in selectedSteps" :key="s.k" class="flex justify-between">
-                <span class="opacity-75">{{ idx === 0 ? '  ' : '⊕ ' }}x<sup>{{ s.k }}</sup>·A</span>
+                <span class="opacity-75">{{ idx === 0 ? '  ' : '⊕ ' }}x<sup>{{ s.k }}</sup>·f <span class="opacity-60">(g<sub>{{ s.k }}</sub>=1)</span></span>
                 <span class="text-emerald-300 font-bold">{{ toBin8(s.value) }}</span>
               </div>
             </div>
