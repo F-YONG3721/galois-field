@@ -13,8 +13,8 @@ $$A(x) = a_{n-1}x^{n-1} + a_{n-2}x^{n-2} + \dots + a_1x + a_0$$
 
 | 次方項 | $x^7$ | **$x^6$** | $x^5$ | **$x^4$** | $x^3$ | $x^2$ | **$x^1$** | **$x^0$** |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **二進位 Bit** | `0` | <span class="text-emerald-400 font-bold">`1`</span> | `0` | <span class="text-emerald-400 font-bold">`1`</span> | `0` | `0` | <span class="text-emerald-400 font-bold">`1`</span> | <span class="text-emerald-400 font-bold">`1`</span> |
-| **對應多項式** | — | <span class="text-emerald-400 font-bold">$x^6$</span> | — | <span class="text-emerald-400 font-bold">$x^4$</span> | — | — | <span class="text-emerald-400 font-bold">$x$</span> | <span class="text-emerald-400 font-bold">$1$</span> |
+| **二進位 Bit** | `0` | <span class="dark:text-emerald-400 font-bold">`1`</span> | `0` | <span class="dark:text-emerald-400 font-bold">`1`</span> | `0` | `0` | <span class="dark:text-emerald-400 font-bold">`1`</span> | <span class="dark:text-emerald-400 font-bold">`1`</span> |
+| **對應多項式** | — | <span class="dark:text-emerald-400 font-bold">$x^6$</span> | — | <span class="dark:text-emerald-400 font-bold">$x^4$</span> | — | — | <span class="dark:text-emerald-400 font-bold">$x$</span> | <span class="dark:text-emerald-400 font-bold">$1$</span> |
 
 </div>
 
@@ -44,10 +44,10 @@ $$A(x) = a_{n-1}x^{n-1} + a_{n-2}x^{n-2} + \dots + a_1x + a_0$$
 
 | $a$ | $b$ | $(a+b)\bmod 2$ | $(a-b)\bmod 2$ | $a \oplus b$ |
 |:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | <span class="text-emerald-400 font-bold">0</span> | <span class="text-emerald-400 font-bold">0</span> | <span class="text-emerald-400 font-bold">0</span> |
-| 0 | 1 | <span class="text-amber-400 font-bold">1</span> | <span class="text-amber-400 font-bold">1</span> | <span class="text-amber-400 font-bold">1</span> |
-| 1 | 0 | <span class="text-amber-400 font-bold">1</span> | <span class="text-amber-400 font-bold">1</span> | <span class="text-amber-400 font-bold">1</span> |
-| 1 | 1 | <span class="text-emerald-400 font-bold">0</span> | <span class="text-emerald-400 font-bold">0</span> | <span class="text-emerald-400 font-bold">0</span> |
+| 0 | 0 | <span class="dark:text-emerald-400 font-bold">0</span> | <span class="dark:text-emerald-400 font-bold">0</span> | <span class="dark:text-emerald-400 font-bold">0</span> |
+| 0 | 1 | <span class="dark:text-amber-400 font-bold">1</span> | <span class="dark:text-amber-400 font-bold">1</span> | <span class="dark:text-amber-400 font-bold">1</span> |
+| 1 | 0 | <span class="dark:text-amber-400 font-bold">1</span> | <span class="dark:text-amber-400 font-bold">1</span> | <span class="dark:text-amber-400 font-bold">1</span> |
+| 1 | 1 | <span class="dark:text-emerald-400 font-bold">0</span> | <span class="dark:text-emerald-400 font-bold">0</span> | <span class="dark:text-emerald-400 font-bold">0</span> |
 
 </div>
 </div>
