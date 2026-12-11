@@ -5,7 +5,7 @@ themeConfig:
     paginationY: b
     paginationPagesDisabled: [1]
 title: Galois Field
-colorSchema: dark
+colorSchema: light # dark
 # info: |
 #   ## Slidev Starter Template
 #   Presentation slides for developers.
@@ -22,6 +22,7 @@ transition: slide-left
 comark: true
 # duration of the presentation
 duration: 35min
+coverDate: '2026/12/10'
 ---
 # Galois Field
 

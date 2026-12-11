@@ -30,54 +30,45 @@ $$
 ---
 ---
 ### 以$\;GF(7)\;$為例子
-#### $GF(7)$
-#####  加法表：
+####  加法表：
+加法單位元素：$0$
 <Transform :scale="0.9" origin="top center">
 
 | $\oplus$ |  0  |  1  |  2  |  3  |  4  |  5  |  6  |
 |:--------:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|  **0**   |  <span class="fixed-red">0</span>  |  1  |  2  |  3  |  4  |  5  |  6  |
-|  **1**   |  1  |  2  |  3  |  4  |  5  |  6  |  <span class="fixed-red">0</span>  |
-|  **2**   |  2  |  3  |  4  |  5  |  6  |  <span class="fixed-red">0</span>  |  1  |
-|  **3**   |  3  |  4  |  5  |  6  |  <span class="fixed-red">0</span>  |  1  |  2  |
-|  **4**   |  4  |  5  |  6  |  <span class="fixed-red">0</span>  |  1  |  2  |  3  |
-|  **5**   |  5  |  6  |  <span class="fixed-red">0</span>  |  1  |  2  |  3  |  4  |
-|  **6**   |  6  |  <span class="fixed-red">0</span>  |  1  |  2  |  3  |  4  |  5  |
+|  **0**   |  <span class="text-red-700 dark:text-red-400">0</span>  |  1  |  2  |  3  |  4  |  5  |  6  |
+|  **1**   |  1  |  2  |  3  |  4  |  5  |  6  |  <span class="text-red-700 dark:text-red-400">0</span>  |
+|  **2**   |  2  |  3  |  4  |  5  |  6  |  <span class="text-red-700 dark:text-red-400">0</span>  |  1  |
+|  **3**   |  3  |  4  |  5  |  6  |  <span class="text-red-700 dark:text-red-400">0</span>  |  1  |  2  |
+|  **4**   |  4  |  5  |  6  |  <span class="text-red-700 dark:text-red-400">0</span>  |  1  |  2  |  3  |
+|  **5**   |  5  |  6  |  <span class="text-red-700 dark:text-red-400">0</span>  |  1  |  2  |  3  |  4  |
+|  **6**   |  6  |  <span class="text-red-700 dark:text-red-400">0</span>  |  1  |  2  |  3  |  4  |  5  |
 
 </Transform>
 
 ---
 ---
 ### 以$\;GF(7)\;$為例子
-#### $GF(7)$
-##### 乘法表：
+#### 乘法表：
+乘法單位元素：$1$
 <Transform :scale="0.9" origin="top center">
 
 | $\odot$ |  0  |  1  |  2  |  3  |  4  |  5  |  6  |
 |:-------:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |  **0**  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |
-|  **1**  |  0  |  <span class="fixed-red">1</span>  |  2  |  3  |  4  |  5  |  6  |
-|  **2**  |  0  |  2  |  4  |  6  |  <span class="fixed-red">1</span>  |  3  |  5  |
-|  **3**  |  0  |  3  |  6  |  2  |  5  |  <span class="fixed-red">1</span>  |  4  |
-|  **4**  |  0  |  4  |  <span class="fixed-red">1</span>  |  5  |  2  |  6  |  3  |
-|  **5**  |  0  |  5  |  3  |  <span class="fixed-red">1</span>  |  6  |  4  |  2  |
-|  **6**  |  0  |  6  |  5  |  4  |  3  |  2  |  <span class="fixed-red">1</span>  |
+|  **1**  |  0  |  <span class="text-red-700 dark:text-red-400">1</span>  |  2  |  3  |  4  |  5  |  6  |
+|  **2**  |  0  |  2  |  4  |  6  |  <span class="text-red-700 dark:text-red-400">1</span>  |  3  |  5  |
+|  **3**  |  0  |  3  |  6  |  2  |  5  |  <span class="text-red-700 dark:text-red-400">1</span>  |  4  |
+|  **4**  |  0  |  4  |  <span class="text-red-700 dark:text-red-400">1</span>  |  5  |  2  |  6  |  3  |
+|  **5**  |  0  |  5  |  3  |  <span class="text-red-700 dark:text-red-400">1</span>  |  6  |  4  |  2  |
+|  **6**  |  0  |  6  |  5  |  4  |  3  |  2  |  <span class="text-red-700 dark:text-red-400">1</span>  |
 
 </Transform>
 
 ---
 ---
 ### 以$\;GF(7)\;$為例子
-#### $GF(7)$
-##### 單位元素：
-* 加法：0
-* 乘法：1
-
----
----
-### 以$\;GF(7)\;$為例子
-#### $GF(7)$
-##### 加法反元素
+#### 加法反元素
 
 <Transform :scale="0.9" origin="top center">
 
@@ -95,8 +86,7 @@ $$
 ---
 ---
 ### 以$\;GF(7)\;$為例子
-#### $GF(7)$
-##### 乘法反元素
+#### 乘法反元素
 
 <Transform :scale="0.9" origin="top center">
 
@@ -315,8 +305,6 @@ $$
 ---
 ---
 #### 以$\;GF(3^2)\;$為例子
-1. 選擇最高次方項為$\;n\;$的不可約多項式
-有下列選擇：
 
 | $\deg(f(x))=2$ |        $x$          ||| 是否為不可約 |
 | ^^             |  $0$  |  $1$  |  $2$  |^^            |
@@ -334,7 +322,7 @@ $$
 #### 以$\;GF(3^2)\;$為例子
 $$
 \begin{aligned}
-GF(3)[x]/f(x) = \{0,\; 1,\; 2,\; x,\; 1+x,\; 2+x,\; 2x,\; 1+2x,\; 2+2x\}
+GF(3)[x]/(f(x)) = \{0,\; 1,\; 2,\; x,\; 1+x,\; 2+x,\; 2x,\; 1+2x,\; 2+2x\}
 \end{aligned}
 $$
 因為$\;x\;$通常表示為變數，在這裡我們把$\;x\;$換成$\;\alpha\;$使集合中的多項式變成一種具體的元素
@@ -352,15 +340,15 @@ $$
 
 | $\oplus$ | 0| 1 | 2| α| 1+α| 2+α|2α| 1+2α| 2+2α|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **0** | <span class="fixed-red">0</span> | 1 | 2 | α | 1+α | 2+α | 2α | 1+2α | 2+2α |
-| **1** | 1 | 2 | <span class="fixed-red">0</span> | 1+α | 2+α | α | 1+2α | 2+2α | 2α |
-| **2** | 2 | <span class="fixed-red">0</span> | 1 | 2+α | α | 1+α | 2+2α | 2α | 1+2α |
-| **α** | α | 1+α | 2+α | 2α | 1+2α | 2+2α | <span class="fixed-red">0</span> | 1 | 2 |
-| **1+α** | 1+α | 2+α | α | 1+2α | 2+2α | 2α | 1 | 2 | <span class="fixed-red">0</span> |
-| **2+α** | 2+α | α | 1+α | 2+2α | 2α | 1+2α | 2 | <span class="fixed-red">0</span> | 1 |
-| **2α** | 2α | 1+2α | 2+2α | <span class="fixed-red">0</span> | 1 | 2 | α | 1+α | 2+α |
-| **1+2α** | 1+2α | 2+2α | 2α | 1 | 2 | <span class="fixed-red">0</span> | 1+α | 2+α | α |
-| **2+2α** | 2+2α | 2α | 1+2α | 2 | <span class="fixed-red">0</span> | 1 | 2+α | α | 1+α |
+| **0** | <span class="text-red-700 dark:text-red-400">0</span> | 1 | 2 | α | 1+α | 2+α | 2α | 1+2α | 2+2α |
+| **1** | 1 | 2 | <span class="text-red-700 dark:text-red-400">0</span> | 1+α | 2+α | α | 1+2α | 2+2α | 2α |
+| **2** | 2 | <span class="text-red-700 dark:text-red-400">0</span> | 1 | 2+α | α | 1+α | 2+2α | 2α | 1+2α |
+| **α** | α | 1+α | 2+α | 2α | 1+2α | 2+2α | <span class="text-red-700 dark:text-red-400">0</span> | 1 | 2 |
+| **1+α** | 1+α | 2+α | α | 1+2α | 2+2α | 2α | 1 | 2 | <span class="text-red-700 dark:text-red-400">0</span> |
+| **2+α** | 2+α | α | 1+α | 2+2α | 2α | 1+2α | 2 | <span class="text-red-700 dark:text-red-400">0</span> | 1 |
+| **2α** | 2α | 1+2α | 2+2α | <span class="text-red-700 dark:text-red-400">0</span> | 1 | 2 | α | 1+α | 2+α |
+| **1+2α** | 1+2α | 2+2α | 2α | 1 | 2 | <span class="text-red-700 dark:text-red-400">0</span> | 1+α | 2+α | α |
+| **2+2α** | 2+2α | 2α | 1+2α | 2 | <span class="text-red-700 dark:text-red-400">0</span> | 1 | 2+α | α | 1+α |
  </Transform>
 
 ---
@@ -372,13 +360,13 @@ $$
 | $\odot$ | 0 | 1 | 2 | α | 1+α | 2+α | 2α | 1+2α | 2+2α |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **1** | 0 | <span class="fixed-red">**1**</span> | 2 | α | 1+α | 2+α | 2α | 1+2α | 2+2α |
-| **2** | 0 | 2 | <span class="fixed-red">**1**</span> | 2α | 2+2α | 1+2α | α | 2+α | 1+α |
-| **α** | 0 | α | 2α | 2 | 2+α | 2+2α | <span class="fixed-red">**1**</span> | 1+α | 1+2α |
-| **1+α** | 0 | 1+α | 2+2α | 2+α | 2α | <span class="fixed-red">**1**</span> | 1+2α | 2 | α |
-| **2+α** | 0 | 2+α | 1+2α | 2+2α | <span class="fixed-red">**1**</span> | α | 1+α | 2α | 2 |
-| **2α** | 0 | 2α | α | <span class="fixed-red">**1**</span> | 1+2α | 1+α | 2 | 2+2α | 2+α |
-| **1+2α** | 0 | 1+2α | 2+α | 1+α | 2 | 2α | 2+2α | α | <span class="fixed-red">**1**</span> |
-| **2+2α** | 0 | 2+2α | 1+α | 1+2α | α | 2 | 2+α | <span class="fixed-red">**1**</span> | 2α |
+| **1** | 0 | <span class="text-red-700 dark:text-red-400">**1**</span> | 2 | α | 1+α | 2+α | 2α | 1+2α | 2+2α |
+| **2** | 0 | 2 | <span class="text-red-700 dark:text-red-400">**1**</span> | 2α | 2+2α | 1+2α | α | 2+α | 1+α |
+| **α** | 0 | α | 2α | 2 | 2+α | 2+2α | <span class="text-red-700 dark:text-red-400">**1**</span> | 1+α | 1+2α |
+| **1+α** | 0 | 1+α | 2+2α | 2+α | 2α | <span class="text-red-700 dark:text-red-400">**1**</span> | 1+2α | 2 | α |
+| **2+α** | 0 | 2+α | 1+2α | 2+2α | <span class="text-red-700 dark:text-red-400">**1**</span> | α | 1+α | 2α | 2 |
+| **2α** | 0 | 2α | α | <span class="text-red-700 dark:text-red-400">**1**</span> | 1+2α | 1+α | 2 | 2+2α | 2+α |
+| **1+2α** | 0 | 1+2α | 2+α | 1+α | 2 | 2α | 2+2α | α | <span class="text-red-700 dark:text-red-400">**1**</span> |
+| **2+2α** | 0 | 2+2α | 1+α | 1+2α | α | 2 | 2+α | <span class="text-red-700 dark:text-red-400">**1**</span> | 2α |
 
 </Transform>
