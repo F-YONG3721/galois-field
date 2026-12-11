@@ -176,7 +176,7 @@ onUnmounted(() => stopPlay())
           v-for="m in ([2, 10, 16] as const)"
           :key="m"
           class="px-1.5 py-0.5 rounded border text-[11px] transition"
-          :class="base === m ? 'bg-sky-500/30 border-sky-400 text-sky-200 font-bold' : 'bg-white/5 border-white/15 opacity-70 hover:opacity-100'"
+          :class="base === m ? 'dark:bg-sky-500/30 dark:border-sky-400 dark:text-sky-200 font-bold' : 'bg-white/5 border-white/15 opacity-70 hover:opacity-100'"
           @click="switchBase(m)"
         >
           {{ m === 2 ? '二進位' : m === 10 ? '十進位' : '十六進位' }}
@@ -209,14 +209,14 @@ onUnmounted(() => stopPlay())
       <div class="flex items-center gap-1">
         <button
           :disabled="!isValid"
-          class="px-2 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 hover:bg-emerald-500/40 disabled:opacity-40"
+          class="px-2 py-0.5 rounded dark:bg-emerald-500/25 border border-emerald-400/60 dark:text-emerald-200 hover:dark:bg-emerald-500/40 disabled:opacity-40"
           @click="togglePlay"
         >
           {{ isPlaying ? '⏸' : '▶ 播放' }}
         </button>
         <button
           :disabled="!isValid || currentStep >= 9"
-          class="px-1.5 py-0.5 rounded bg-sky-500/20 border border-sky-400/50 text-sky-200 hover:bg-sky-500/35 disabled:opacity-40"
+          class="px-1.5 py-0.5 rounded dark:bg-sky-500/20 border dark:border-sky-400/50 dark-text-sky-200 hover:dark:bg-sky-500/35 disabled:opacity-40"
           @click="nextStep"
         >
           下一步({{ currentStep }}/9)
@@ -239,8 +239,8 @@ onUnmounted(() => stopPlay())
 
     <!-- Binary Conversion Strip -->
     <div v-if="isValid" class="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-2.5 py-0.5 font-mono text-[11px]">
-      <span><b class="text-sky-400">被乘數 f</b> = {{ toBin8(valA!) }} <span class="opacity-60">({{ valA }} / {{ toHex2(valA!) }})</span></span>
-      <span><b class="text-emerald-400">乘數 g</b> = {{ toBin8(valB!) }} <span class="opacity-60">({{ valB }} / {{ toHex2(valB!) }})</span></span>
+      <span><b class="dark-text-sky-400">被乘數 f</b> = {{ toBin8(valA!) }} <span class="opacity-60">({{ valA }} / {{ toHex2(valA!) }})</span></span>
+      <span><b class="dark:text-emerald-400">乘數 g</b> = {{ toBin8(valB!) }} <span class="opacity-60">({{ valB }} / {{ toHex2(valB!) }})</span></span>
       <span>9-bit 模數 m(x) = <b class="text-amber-300">1</b> {{ toBin8(lowPoly) }} <span class="opacity-60">({{ toPolyHex(polyHex) }})</span></span>
     </div>
     <div v-else class="bg-red-500/15 border border-red-400/40 rounded-lg px-3 py-1 text-red-300 font-bold">
@@ -267,12 +267,12 @@ onUnmounted(() => stopPlay())
               class="border-b border-white/5 cursor-pointer transition-all duration-150 hover:bg-white/10"
               :class="[
                 s.k < currentStep ? 'opacity-100' : 'opacity-20',
-                activeDetailStep?.k === s.k && currentStep > 0 && currentStep < 9 ? 'bg-sky-500/20' : '',
-                currentStep >= 9 && s.selected ? 'bg-emerald-500/10' : '',
+                activeDetailStep?.k === s.k && currentStep > 0 && currentStep < 9 ? 'dark:bg-sky-500/20' : '',
+                currentStep >= 9 && s.selected ? 'dark:bg-emerald-500/10' : '',
               ]"
               @click="s.k < currentStep && (inspectedK = s.k)"
             >
-              <td class="font-bold" :class="currentStep >= 9 && s.selected ? 'text-emerald-300' : ''">
+              <td class="font-bold" :class="currentStep >= 9 && s.selected ? 'dark:text-emerald-300' : ''">
                 x<sup>{{ s.k }}</sup>·f
               </td>
               <td class="text-center">
@@ -287,7 +287,7 @@ onUnmounted(() => stopPlay())
                   <span>{{ toBin8(s.low8AfterShift) }}</span>
                 </template>
               </td>
-              <td class="text-center font-bold" :class="s.bit9 === 1 ? 'text-amber-300' : ''">
+              <td class="text-center font-bold" :class="s.bit9 === 1 ? ' dark:text-amber-300' : ''">
                 {{ toBin8(s.value) }}
               </td>
               <td class="text-center">
@@ -295,7 +295,7 @@ onUnmounted(() => stopPlay())
                   <span class="opacity-25">—</span>
                 </template>
                 <template v-else>
-                  <span v-if="s.selected" class="px-1 rounded bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-bold">g<sub>{{ s.k }}</sub>=1 ✓</span>
+                  <span v-if="s.selected" class="px-1 rounded dark:bg-emerald-500/25 border border-emerald-400/50 dark:text-emerald-300 font-bold">g<sub>{{ s.k }}</sub>=1 ✓</span>
                   <span v-else class="opacity-35">0</span>
                 </template>
               </td>
@@ -309,9 +309,9 @@ onUnmounted(() => stopPlay())
       <div class="col-span-5 flex flex-col gap-2">
         <!-- Box 1: 9-bit Overflow Calculation -->
         <div class="bg-white/5 border border-amber-400/40 rounded-lg p-2">
-          <div class="font-bold text-amber-300 mb-1 flex justify-between">
+          <div class="font-bold dark:text-amber-300 mb-1 flex justify-between">
             <span>步驟 1~8：Shift + XOR 溢位計算</span>
-            <span v-if="activeDetailStep" class="font-mono text-sky-300">x<sup>{{ activeDetailStep.k }}</sup>·f</span>
+            <span v-if="activeDetailStep" class="font-mono dark-text-sky-300">x<sup>{{ activeDetailStep.k }}</sup>·f</span>
           </div>
 
           <div v-if="!activeDetailStep" class="opacity-65 py-1.5 leading-relaxed">
@@ -322,14 +322,14 @@ onUnmounted(() => stopPlay())
           </div>
           <div v-else-if="activeDetailStep.bit9 === 0" class="font-mono text-[11px] space-y-0.5 py-0.5">
             <div>前項左移 1 位：<span class="px-1 rounded bg-white/10 text-white/60">0</span> {{ toBin8(activeDetailStep.low8AfterShift) }}</div>
-            <div class="text-emerald-300 font-sans">✓ 第 9 bit = <b>0</b>（未溢位），直接保留低 8 bits！</div>
+            <div class="dark:text-emerald-300 font-sans">✓ 第 9 bit = <b>0</b>（未溢位），直接保留低 8 bits！</div>
           </div>
           <div v-else class="font-mono text-[11px] bg-amber-500/10 border border-amber-400/30 rounded p-1.5 space-y-0.5">
             <div class="font-sans text-red-300 font-bold text-[10px]">⚠ 第 9 bit = 1（產生 x⁸ 溢位），XOR 9-bit 模數消去：</div>
             <div>　 <span class="px-1 rounded bg-red-500/35 text-red-200 font-bold">1</span> {{ toBin8(activeDetailStep.low8AfterShift) }} <span class="opacity-60">(左移 9-bit)</span></div>
             <div>⊕ <span class="px-1 rounded bg-amber-500/35 text-amber-200 font-bold">1</span> {{ toBin8(lowPoly) }} <span class="opacity-60">({{ toPolyHex(polyHex) }})</span></div>
-            <div class="border-t border-white/20 pt-0.5 text-emerald-300 font-bold">
-              = <span class="px-1 rounded bg-emerald-500/25">0</span> {{ toBin8(activeDetailStep.value) }} <span class="opacity-80">(壓回 8-bit!)</span>
+            <div class="border-t border-white/20 pt-0.5 dark:text-emerald-300 font-bold">
+              = <span class="px-1 rounded dark:bg-emerald-500/25">0</span> {{ toBin8(activeDetailStep.value) }} <span class="opacity-80">(壓回 8-bit!)</span>
             </div>
           </div>
         </div>
@@ -337,7 +337,7 @@ onUnmounted(() => stopPlay())
         <!-- Box 2: Final XOR Sum -->
         <div class="bg-white/5 border border-emerald-400/40 rounded-lg p-2 flex-1 flex flex-col justify-between">
           <div>
-            <div class="font-bold text-emerald-400 mb-1">步驟 9：拿出乘數 g 需要的項做 XOR</div>
+            <div class="font-bold dark:text-emerald-400 mb-1">步驟 9：拿出乘數 g 需要的項做 XOR</div>
             <div v-if="currentStep < 9" class="opacity-65 leading-relaxed">
               等待步驟 1~8 將 <code>x⁰·f ~ x⁷·f</code> 全部算完後，最後第 9 步才會根據 <code>g = {{ toBin8(valB!) }}</code> 為 1 的位元取出對應結果做 XOR。
             </div>
@@ -345,17 +345,17 @@ onUnmounted(() => stopPlay())
               <div v-if="selectedSteps.length === 0" class="opacity-70">g = 0 → 00000000</div>
               <div v-for="(s, idx) in selectedSteps" :key="s.k" class="flex justify-between">
                 <span class="opacity-75">{{ idx === 0 ? '  ' : '⊕ ' }}x<sup>{{ s.k }}</sup>·f <span class="opacity-60">(g<sub>{{ s.k }}</sub>=1)</span></span>
-                <span class="text-emerald-300 font-bold">{{ toBin8(s.value) }}</span>
+                <span class="dark:text-emerald-300 font-bold">{{ toBin8(s.value) }}</span>
               </div>
             </div>
           </div>
 
           <div
             v-if="currentStep >= 9"
-            class="mt-1.5 pt-1.5 border-t border-white/20 bg-emerald-500/15 border border-emerald-400/40 rounded px-2 py-1 flex items-center justify-between font-mono"
+            class="mt-1.5 pt-1.5 border-t border-white/20 dark:bg-emerald-500/15 border border-emerald-400/40 rounded px-2 py-1 flex items-center justify-between font-mono"
           >
-            <span class="font-sans text-[11px] font-bold text-emerald-200">最終乘積：</span>
-            <span class="text-sm font-bold text-emerald-300">
+            <span class="font-sans text-[11px] font-bold dark:text-emerald-200">最終乘積：</span>
+            <span class="text-sm font-bold dark:text-emerald-300">
               {{ toBin8(finalResult) }}
               <span class="text-[11px] text-white/85">({{ finalResult }} / {{ toHex2(finalResult) }})</span>
             </span>
